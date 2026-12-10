@@ -1,14 +1,8 @@
 {
   "servers": {
-    "lhatse": {
+    "lhatse-whonet": {
       "type": "http",
-      "url": "http://127.0.0.1:13661/mcp"
-    }
-  },
-  "mcpServers": {
-    "lhatse": {
-      "type": "http",
-      "url": "http://127.0.0.1:13661/mcp"
+      "url": "http://127.0.0.1:13700/mcp"
     }
   }
 }
