@@ -29,6 +29,9 @@ dotnet build AMRIE.CLI\AMRIE.CLI.csproj
 
 # AMRIE.WinUI (Windows only)
 dotnet build AMRIE.WinUI\AMRIE.WinUI.csproj
+
+# AMRIE.Desktop (Cross-platform: Windows, Linux, macOS)
+dotnet build AMRIE.Desktop/AMRIE.Desktop.csproj
 ```
 
 > [!IMPORTANT]

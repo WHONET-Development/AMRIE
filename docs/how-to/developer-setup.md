@@ -14,7 +14,7 @@ This guide walks you through cloning the AMRIE repository and getting a working 
 | **Windows 10 version 1809+** | Required to run `AMRIE.WinUI` | |
 
 > [!NOTE]
-> Developers on non-Windows systems (macOS, Linux) can still build and test `AMRIE.Library` and `AMRIE.CLI` — only `AMRIE.WinUI` and the WiX installer projects are Windows-only.
+> Developers on non-Windows systems (macOS, Linux) can build and run `AMRIE.Library`, `AMRIE.CLI`, and the cross-platform `AMRIE.Desktop` GUI (Uno Platform / Skia) — only `AMRIE.WinUI`, `AMRIE.WinForms`, and the WiX installer projects are Windows-only.
 
 ## Steps
 
