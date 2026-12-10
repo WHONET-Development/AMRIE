@@ -8,3 +8,4 @@ AppPackages/
 *.msi
 *.msix
 *.pfx
+/.mcp.json
