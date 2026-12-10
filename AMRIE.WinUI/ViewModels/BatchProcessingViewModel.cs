@@ -438,8 +438,15 @@ public partial class BatchProcessingViewModel : ObservableObject
         {
             await SetInputFileAsync(sampleInput);
 
-            // Ensure the sample output destination is in the user's Documents folder to avoid permissions issues
+            // Ensure the sample output destination is in a writable user folder to avoid permissions issues
             string docsFolder = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+            if (string.IsNullOrWhiteSpace(docsFolder) || !Directory.Exists(docsFolder))
+            {
+                string userProfile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+                docsFolder = !string.IsNullOrWhiteSpace(userProfile) && Directory.Exists(userProfile)
+                    ? userProfile
+                    : AppContext.BaseDirectory;
+            }
             OutputFilePath = Path.Combine(docsFolder, "SampleInputFile_interpreted.txt");
         }
 

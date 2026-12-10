@@ -10,6 +10,7 @@ AMRIE separates concerns across projects so that the interpretation engine can b
 graph TD
     LIB["AMRIE.Library\nnet48 + net10.0\nCore engine"]
     WUI["AMRIE.WinUI\nnet10.0-windows\nWinUI 3 / Windows App SDK"]
+    DSK["AMRIE.Desktop\nnet10.0-desktop\nUno Platform / Skia (Win/Linux/macOS)"]
     WFO["AMRIE.WinForms\nnet10.0-windows\nWindows Forms"]
     CLI["AMRIE.CLI\nnet10.0\nCommand-line interface"]
     TST["AMRIE.Library.Tests\nnet10.0\nxUnit test suite"]
@@ -18,6 +19,7 @@ graph TD
     WFI["AMRIE.WinForms.Installer\nWiX MSI installer"]
 
     LIB --> WUI
+    LIB --> DSK
     LIB --> WFO
     LIB --> CLI
     LIB --> TST
@@ -66,13 +68,23 @@ The MSBuild project file expresses this cleanly with conditional `ItemGroup`s:
 | Aspect | Value |
 |---|---|
 | Target framework | `net10.0-windows10.0.26100.0` (minimum `10.0.17763.0` / Windows 10 1809) |
-| UI framework | WinUI 3 via **Microsoft.WindowsAppSDK** 2.5.4-experimental |
-| Key NuGet packages | `CommunityToolkit.Mvvm` 8.4.0 (MVVM), `Microsoft.Web.WebView2` 1.0.3719.77, `Microsoft.Windows.SDK.BuildTools` 10.0.28000.2705 |
+| UI framework | WinUI 3 via **Microsoft.WindowsAppSDK** 2.7.0 |
+| Key NuGet packages | `CommunityToolkit.Mvvm` 8.4.2 (MVVM), `CommunityToolkit.WinUI.UI.Controls.DataGrid` 7.1.2, `Microsoft.Windows.SDK.BuildTools` 10.0.28000.2957 |
 | Output type | `WinExe` (unpackaged; `WindowsPackageType=None`) |
 | Distribution | Windows App SDK self-contained (`WindowsAppSDKSelfContained=true`); ReadyToRun in Release |
 | Installer | `AMRIE.WinUI.Installer` (WiX `.wixproj`) → MSI |
 | Supported platforms | `ARM64`, `AnyCPU` (resolved to host architecture at build time) |
 | Company / Product | Brigham and Women's Hospital / AMR Interpretation Engine |
+
+### AMRIE.Desktop
+
+| Aspect | Value |
+|---|---|
+| Target framework | `net10.0-desktop` |
+| UI framework | Uno Platform (`Uno.Sdk` 7.0.22) with Skia rendering (Windows, Linux X11/Framebuffer, macOS) |
+| Key NuGet packages | `Uno.CommunityToolkit.WinUI.UI.Controls.DataGrid` 7.2.1-dev.2 |
+| Shared code | Linked `.xaml`, `.cs`, `Assets/`, and `licenses/` from `AMRIE.WinUI` |
+| Output type | `WinExe` |
 
 ### AMRIE.WinForms
 
