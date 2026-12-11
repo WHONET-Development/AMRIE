@@ -205,7 +205,12 @@ namespace AMRIE.Library
         {
             Dictionary<string, int> headerMap = [];
             for (int i = 0; i < headers.Length; i++)
-                headerMap.Add(headers[i], i);
+            {
+                if (!string.IsNullOrWhiteSpace(headers[i]) && !headerMap.ContainsKey(headers[i]))
+                {
+                    headerMap.Add(headers[i], i);
+                }
+            }
 
             return headerMap;
         }
@@ -327,6 +332,46 @@ namespace AMRIE.Library
             }));
         }
 
+        internal static string NeutralizeFormulaIfUnsafeText(string value, bool isNumericOrAstMeasurementColumn = false)
+        {
+            if (string.IsNullOrEmpty(value) || isNumericOrAstMeasurementColumn)
+            {
+                return value;
+            }
+
+            if (value.Length == 1 && (value[0] == '+' || value[0] == '-'))
+            {
+                return value;
+            }
+
+            if (IsFormulaTriggerChar(value[0]))
+            {
+                return "'" + value;
+            }
+
+            for (int i = 0; i < value.Length; i++)
+            {
+                if (value[i] == ' ')
+                {
+                    continue;
+                }
+
+                if (IsFormulaTriggerChar(value[i]))
+                {
+                    return "'" + value;
+                }
+
+                break;
+            }
+
+            return value;
+        }
+
+        private static bool IsFormulaTriggerChar(char c)
+        {
+            return c == '=' || c == '+' || c == '-' || c == '@' || c == '\t' || c == '\r';
+        }
+
         #endregion
 
         #region Private
@@ -380,14 +425,16 @@ namespace AMRIE.Library
                     break;
                 string[] values = GetFields(parser);
 
-                if (values.Length >= numberOfColumns && values.Any(v => !string.IsNullOrWhiteSpace(v)))
+                if (values.Any(v => !string.IsNullOrWhiteSpace(v)))
                 {
-                    Dictionary<string, string> rowValues = new(values.Count(v => !string.IsNullOrWhiteSpace(v)));
+                    int columnLimit = Math.Min(values.Length, numberOfColumns);
+                    Dictionary<string, string> rowValues = new(columnLimit);
                     long characters = 0;
                     int measurements = 0;
 
-                    for (int x = 0; x < values.Length; x++)
-                        if (!string.IsNullOrWhiteSpace(values[x]))
+                    for (int x = 0; x < columnLimit; x++)
+                    {
+                        if (!string.IsNullOrWhiteSpace(values[x]) && !string.IsNullOrWhiteSpace(inputColumnNames[x]))
                         {
                             string value = values[x];
                             if (antibioticColumns[x] && value.Length <= MaxCanonicalizedAntibioticValueLength
@@ -403,11 +450,15 @@ namespace AMRIE.Library
                                 canonicalizedAntibioticCharacters += value.Length;
                             }
 
-                            rowValues.Add(inputColumnNames[x], value);
-                            characters += value.Length;
-                            if (antibioticColumns[x])
-                                measurements++;
+                            if (!rowValues.ContainsKey(inputColumnNames[x]))
+                            {
+                                rowValues.Add(inputColumnNames[x], value);
+                                characters += value.Length;
+                                if (antibioticColumns[x])
+                                    measurements++;
+                            }
                         }
+                    }
 
                     yield return new(rowValues, characters, measurements);
                 }
@@ -618,7 +669,7 @@ namespace AMRIE.Library
                     foreach (string h in outputHeaders)
                     {
                         if (row.Item1.TryGetValue(h, out string includedValue))
-                            thisRow.Add(includedValue);
+                            thisRow.Add(NeutralizeFormulaIfUnsafeText(includedValue, isNumericOrAstMeasurementColumn: IsolateInterpretation.ValidAntibioticFieldNameRegex.IsMatch(h)));
 
                         else if (h.EndsWith(InterpSuffix))
                         {
@@ -648,7 +699,7 @@ namespace AMRIE.Library
                     foreach (string h in outputHeaders.Take(outputHeaders.Count - 3))
                     {
                         if (row.Item1.TryGetValue(h, out string repeatedValue))
-                            repeatedValueList.Add(repeatedValue);
+                            repeatedValueList.Add(NeutralizeFormulaIfUnsafeText(repeatedValue, isNumericOrAstMeasurementColumn: false));
 
                         else
                             repeatedValueList.Add(string.Empty);

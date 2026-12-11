@@ -115,8 +115,14 @@
     </EmbeddedResource>
   </ItemGroup>
 
-  <Target Name="SignFrameworkEngine" AfterTargets="Build" Condition="'$(TargetFramework)' == 'net48' and '$(Configuration)' == 'Release' and '$(OS)' == 'Windows_NT' and '$(RunPostBuildEvent)' != 'Never'">
-    <Exec Command="signtool.exe sign /a /tr http://timestamp.sectigo.com /td sha256 /fd sha256 &quot;$(TargetPath)&quot;" />
+  <PropertyGroup>
+    <SignToolPath Condition="'$(SignToolPath)' == ''">signtool.exe</SignToolPath>
+    <CodeSignCertArgs Condition="'$(CodeSignCertArgs)' == '' and '$(CodeSignCertThumbprint)' != ''">/sha1 $(CodeSignCertThumbprint)</CodeSignCertArgs>
+    <CodeSignCertArgs Condition="'$(CodeSignCertArgs)' == ''">/n "Brigham and Women's Hospital"</CodeSignCertArgs>
+  </PropertyGroup>
+
+  <Target Name="SignFrameworkEngine" AfterTargets="Build" Condition="'$(TargetFramework)' == 'net48' and '$(Configuration)' == 'Release' and '$(OS)' == 'Windows_NT' and '$(RunPostBuildEvent)' != 'Never' and '$(SkipCodeSigning)' != 'true'">
+    <Exec Command="&quot;$(SignToolPath)&quot; sign $(CodeSignCertArgs) /tr https://timestamp.sectigo.com /td sha256 /fd sha256 &quot;$(TargetPath)&quot;" />
   </Target>
 
 </Project>

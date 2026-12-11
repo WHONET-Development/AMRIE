@@ -454,44 +454,42 @@ namespace AMRIE.Library
                     while (parser.Read())
                     {
                         string[] values = IO_Library.GetFields(parser);
+                        if (!values.Any(v => !string.IsNullOrWhiteSpace(v)))
+                        {
+                            continue;
+                        }
 
-                        decimal tempR = decimal.Zero;
-                        if (!string.IsNullOrWhiteSpace(values[headerMap[nameof(R)]]))
-                            tempR = decimal.Parse(values[headerMap[nameof(R)]], System.Globalization.CultureInfo.InvariantCulture);
+                        long lineNumber = parser.LineNumber;
 
-                        decimal tempS = decimal.Zero;
-                        if (!string.IsNullOrWhiteSpace(values[headerMap[nameof(S)]]))
-                            tempS = decimal.Parse(values[headerMap[nameof(S)]], System.Globalization.CultureInfo.InvariantCulture);
+                        decimal tempR = ParseOptionalDecimalField(values, headerMap, nameof(R), lineNumber);
+                        decimal tempS = ParseOptionalDecimalField(values, headerMap, nameof(S), lineNumber);
+                        decimal tempECV = ParseOptionalDecimalField(values, headerMap, nameof(ECV_ECOFF), lineNumber);
+                        DateTime tempEntered = ParseOptionalDateField(values, headerMap, nameof(DATE_ENTERED), lineNumber);
+                        DateTime tempModified = ParseOptionalDateField(values, headerMap, nameof(DATE_MODIFIED), lineNumber);
 
-                        decimal tempECV = decimal.Zero;
-                        if (!string.IsNullOrWhiteSpace(values[headerMap[nameof(ECV_ECOFF)]]))
-                            tempECV = decimal.Parse(values[headerMap[nameof(ECV_ECOFF)]], System.Globalization.CultureInfo.InvariantCulture);
+                        string guidelines = userDefined
+                            ? Antibiotic.GuidelineNames.UserDefined
+                            : GetOptionalField(values, headerMap, nameof(GUIDELINES));
 
-                        DateTime tempEntered = DateTime.MinValue;
-                        if (!string.IsNullOrWhiteSpace(values[headerMap[nameof(DATE_ENTERED)]]))
-                            tempEntered = DateTime.Parse(values[headerMap[nameof(DATE_ENTERED)]], System.Globalization.CultureInfo.InvariantCulture);
+                        string rawYear = GetOptionalField(values, headerMap, nameof(YEAR));
+                        if (!int.TryParse(rawYear, System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out int year))
+                        {
+                            throw new InvalidDataException($"Invalid breakpoint YEAR '{rawYear}' on line {lineNumber}.");
+                        }
 
-                        DateTime tempModified = DateTime.MinValue;
-                        if (!string.IsNullOrWhiteSpace(values[headerMap[nameof(DATE_MODIFIED)]]))
-                            tempModified = DateTime.Parse(values[headerMap[nameof(DATE_MODIFIED)]], System.Globalization.CultureInfo.InvariantCulture);
-
-                        // Override any text for the guidelines in user-defined breakpoint files.
-                        if (userDefined)
-                            values[headerMap[nameof(GUIDELINES)]] = Antibiotic.GuidelineNames.UserDefined;
-
-                        string organismCode = values[headerMap[nameof(ORGANISM_CODE)]];
-                        string organismCodeType = values[headerMap[nameof(ORGANISM_CODE_TYPE)]];
+                        string organismCode = GetOptionalField(values, headerMap, nameof(ORGANISM_CODE));
+                        string organismCodeType = GetOptionalField(values, headerMap, nameof(ORGANISM_CODE_TYPE));
                         if (!userDefined)
                             organismCodeType = ResolveOrganismCodeType(organismCode, organismCodeType);
 
-                        Breakpoint newBreakpoint = new(values[headerMap[nameof(GUIDELINES)]], int.Parse(values[headerMap[nameof(YEAR)]], System.Globalization.CultureInfo.InvariantCulture),
-                            values[headerMap[nameof(TEST_METHOD)]], values[headerMap[nameof(POTENCY)]], organismCode,
-                            organismCodeType, values[headerMap[nameof(BREAKPOINT_TYPE)]], values[headerMap[nameof(HOST)]],
-                            values[headerMap[nameof(SITE_OF_INFECTION)]], values[headerMap[nameof(REFERENCE_TABLE)]], values[headerMap[nameof(REFERENCE_SEQUENCE)]],
-                            values[headerMap[nameof(WHONET_ABX_CODE)]],
-                            values[headerMap[nameof(WHONET_TEST)]], tempR, values[headerMap[nameof(I)]],
-                            values[headerMap[nameof(SDD)]], tempS, tempECV, values[headerMap[nameof(ECV_ECOFF_TENTATIVE)]] == "X",
-                            tempEntered, tempModified, values[headerMap[nameof(COMMENTS)]]);
+                        Breakpoint newBreakpoint = new(guidelines, year,
+                            GetOptionalField(values, headerMap, nameof(TEST_METHOD)), GetOptionalField(values, headerMap, nameof(POTENCY)), organismCode,
+                            organismCodeType, GetOptionalField(values, headerMap, nameof(BREAKPOINT_TYPE)), GetOptionalField(values, headerMap, nameof(HOST)),
+                            GetOptionalField(values, headerMap, nameof(SITE_OF_INFECTION)), GetOptionalField(values, headerMap, nameof(REFERENCE_TABLE)), GetOptionalField(values, headerMap, nameof(REFERENCE_SEQUENCE)),
+                            GetOptionalField(values, headerMap, nameof(WHONET_ABX_CODE)),
+                            GetOptionalField(values, headerMap, nameof(WHONET_TEST)), tempR, GetOptionalField(values, headerMap, nameof(I)),
+                            GetOptionalField(values, headerMap, nameof(SDD)), tempS, tempECV, GetOptionalField(values, headerMap, nameof(ECV_ECOFF_TENTATIVE)) == "X",
+                            tempEntered, tempModified, GetOptionalField(values, headerMap, nameof(COMMENTS)));
 
                         breakpoints.Add(newBreakpoint);
                     }
@@ -500,6 +498,48 @@ namespace AMRIE.Library
                 return breakpoints;
             }
             else throw new FileNotFoundException(breakpointsTableFile);
+        }
+
+        private static string GetOptionalField(string[] values, Dictionary<string, int> headerMap, string columnName)
+        {
+            if (headerMap.TryGetValue(columnName, out int index) && index >= 0 && index < values.Length)
+            {
+                return values[index];
+            }
+
+            return string.Empty;
+        }
+
+        private static decimal ParseOptionalDecimalField(string[] values, Dictionary<string, int> headerMap, string columnName, long lineNumber)
+        {
+            string raw = GetOptionalField(values, headerMap, columnName);
+            if (string.IsNullOrWhiteSpace(raw))
+            {
+                return decimal.Zero;
+            }
+
+            if (!decimal.TryParse(raw, System.Globalization.NumberStyles.Number, System.Globalization.CultureInfo.InvariantCulture, out decimal parsed))
+            {
+                throw new InvalidDataException($"Invalid decimal value '{raw}' for breakpoint column '{columnName}' on line {lineNumber}.");
+            }
+
+            return parsed;
+        }
+
+        private static DateTime ParseOptionalDateField(string[] values, Dictionary<string, int> headerMap, string columnName, long lineNumber)
+        {
+            string raw = GetOptionalField(values, headerMap, columnName);
+            if (string.IsNullOrWhiteSpace(raw))
+            {
+                return DateTime.MinValue;
+            }
+
+            if (!DateTime.TryParse(raw, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out DateTime parsed))
+            {
+                throw new InvalidDataException($"Invalid date value '{raw}' for breakpoint column '{columnName}' on line {lineNumber}.");
+            }
+
+            return parsed;
         }
 
         #endregion

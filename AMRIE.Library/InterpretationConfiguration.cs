@@ -109,11 +109,17 @@ namespace AMRIE.Library
             if (config.PrioritizedSitesOfInfection != null && config.PrioritizedSitesOfInfection.Count == 0)
                 config.PrioritizedSitesOfInfection = null;
 
-            if (!string.IsNullOrWhiteSpace(config.UserDefinedBreakpointsFile) && File.Exists(string.Format("{0}{1}", Constants.SystemRootPath, config.UserDefinedBreakpointsFile)))
-                config.UserDefinedBreakpoints =
-                    Breakpoint.LoadBreakpoints(
-                        string.Format("{0}{1}", Constants.SystemRootPath, config.UserDefinedBreakpointsFile),
-                        true);
+            if (!string.IsNullOrWhiteSpace(config.UserDefinedBreakpointsFile))
+            {
+                string baseRoot = string.IsNullOrWhiteSpace(Constants.SystemRootPath)
+                    ? System.AppDomain.CurrentDomain.BaseDirectory
+                    : Constants.SystemRootPath;
+                string resolvedBreakpointsFile = PathContainment.ResolveWithinDirectory(baseRoot, config.UserDefinedBreakpointsFile);
+                if (File.Exists(resolvedBreakpointsFile))
+                {
+                    config.UserDefinedBreakpoints = Breakpoint.LoadBreakpoints(resolvedBreakpointsFile, true);
+                }
+            }
 
             config.UpdateSitesOfInfection();
 
@@ -149,20 +155,20 @@ namespace AMRIE.Library
         /// <returns></returns>
         public InterpretationConfiguration Clone()
         {
-            InterpretationConfiguration newConfig
-                = new(RoundHalfDilutions, IncludeInterpretationComments,
-                EnabledExpertInterpretationRules == null ? null : [.. EnabledExpertInterpretationRules],
-                GuidelineYear,
-                PrioritizedBreakpointTypes == null ? null : [.. PrioritizedBreakpointTypes],
-                PrioritizedSitesOfInfection == null ? null : [.. PrioritizedSitesOfInfection],
-                DisabledSitesOfInfection == null ? null : [.. DisabledSitesOfInfection],
-                UserDefinedBreakpointsFile)
-                {
-                    UseIntrinsicResistanceRules = UseIntrinsicResistanceRules,
-                    UserDefinedBreakpoints = UserDefinedBreakpoints == null ? [] : [.. UserDefinedBreakpoints]
-                };
-
-            return newConfig;
+            return new InterpretationConfiguration
+            {
+                RoundHalfDilutions = RoundHalfDilutions,
+                IncludeInterpretationComments = IncludeInterpretationComments,
+                UseIntrinsicResistanceRules = UseIntrinsicResistanceRules,
+                HorizontalAntibioticResults = HorizontalAntibioticResults,
+                EnabledExpertInterpretationRules = EnabledExpertInterpretationRules == null ? null : [.. EnabledExpertInterpretationRules],
+                GuidelineYear = GuidelineYear,
+                PrioritizedBreakpointTypes = PrioritizedBreakpointTypes == null ? null : [.. PrioritizedBreakpointTypes],
+                PrioritizedSitesOfInfection = PrioritizedSitesOfInfection == null ? null : [.. PrioritizedSitesOfInfection],
+                DisabledSitesOfInfection = DisabledSitesOfInfection == null ? null : [.. DisabledSitesOfInfection],
+                UserDefinedBreakpointsFile = UserDefinedBreakpointsFile,
+                UserDefinedBreakpoints = UserDefinedBreakpoints == null ? [] : [.. UserDefinedBreakpoints]
+            };
         }
 
         /// <summary>
