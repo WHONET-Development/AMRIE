@@ -19,7 +19,13 @@ public sealed partial class SettingsPage : Page
         InitializeComponent();
         Loaded += SettingsPage_Loaded;
         Unloaded += SettingsPage_Unloaded;
+#if WINDOWS
         VersionTextBlock.Text = $"Version: {GetAppVersion()} (WinUI 3 Edition)";
+        RuntimeTextBlock.Text = "Runtime: .NET 10 LTS with Windows App SDK 2.7";
+#else
+        VersionTextBlock.Text = $"Version: {GetAppVersion()} (Desktop Edition)";
+        RuntimeTextBlock.Text = $"Runtime: .NET 10 LTS with Uno Platform (Skia, {System.Runtime.InteropServices.RuntimeInformation.OSDescription})";
+#endif
         ResourceSummaryTextBlock.Text = BuildResourceSummary();
     }
 
@@ -146,7 +152,7 @@ public sealed partial class SettingsPage : Page
                 : new TextBlock
                 {
                     Text = body,
-                    FontFamily = new Microsoft.UI.Xaml.Media.FontFamily("Consolas"),
+                    FontFamily = new Microsoft.UI.Xaml.Media.FontFamily("Consolas, Menlo, DejaVu Sans Mono, monospace"),
                     FontSize = 12,
                     TextWrapping = TextWrapping.Wrap,
                     IsTextSelectionEnabled = true
