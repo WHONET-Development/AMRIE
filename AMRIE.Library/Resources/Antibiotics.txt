@@ -524,7 +524,7 @@ LND						Levonadifloxacin	CLSI	X								529	10µg	J01MA24	Quinolones	Benzoquinol
 SEC						Secnidazole	CLSI	X								530		P01AB07	Nitroimidazoles		IMIDAZ	Access																2021-01-01		
 ISV						Isavuconazole	EUCAST		X	X						531		J02AC05	Antifungals		FUNG																	2021-01-01		
 MUP		MUP	MUP			Mupirocin	EUCAST		X	X						532	200µg	D06AX09	Pseudomonic acids		PSEUDOM			27		X			Mupirocin	20389-3	35822-6	35823-4	7033-4					2021-01-01		
-MEV						Meropenem/Vaborbactam	CLSI	X								533	20/10µg	J01DH52	Beta-lactam+Inhibitors			Reserve		03c		X												2021-01-01		
+MEV						Meropenem/Vaborbactam	CLSI	X	X							533	20/10µg	J01DH52	Beta-lactam+Inhibitors			Reserve		03c		X												2021-01-01		
 ZWK						Nafithromycin	CLSI	X								534	15µg		Macrolides	Ketolide	MACRO			17		X												2021-01-01		
 PEX						Pexiganan	CLSI	X								535			Peptsides		PEPTIDE					X												2021-01-01		
 RET						Retapamulin	CLSI	X								538			Pleuromutilins																			2021-01-01		
