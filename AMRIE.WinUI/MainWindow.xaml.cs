@@ -33,12 +33,14 @@ public sealed partial class MainWindow : Window
 
         try
         {
+#if WINDOWS
             string iconPath = System.IO.Path.Combine(AppContext.BaseDirectory, "Assets", "AppIcon.ico");
+#else
+            string iconPath = System.IO.Path.Combine(AppContext.BaseDirectory, "Assets", "Square44x44Logo.scale-200.png");
+#endif
             if (System.IO.File.Exists(iconPath))
             {
-#if WINDOWS
                 AppWindow.SetIcon(iconPath);
-#endif
             }
         }
         catch { }

@@ -1,13 +1,12 @@
 using System;
-#if WINDOWS
-using System.Runtime.InteropServices;
-using Microsoft.UI;
 using Microsoft.UI.Windowing;
-using Windows.Graphics;
-using WinRT.Interop;
-#endif
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Windows.Graphics;
+#if WINDOWS
+using System.Runtime.InteropServices;
+using WinRT.Interop;
+#endif
 
 namespace AMRIE.WinUI.Common;
 
@@ -83,88 +82,94 @@ public static class WindowHelper
 #endif
     }
 
-    public static void SetWindowSize(Window window, int widthDip, int heightDip)
+    private static double GetWindowScale(Window window)
     {
 #if WINDOWS
         var hwnd = WindowNative.GetWindowHandle(window);
-        var dpi = GetDpiForWindow(hwnd);
-        var scale = dpi / 96.0;
-
-        var widthPx = (int)Math.Round(widthDip * scale);
-        var heightPx = (int)Math.Round(heightDip * scale);
-
-        var windowId = Win32Interop.GetWindowIdFromWindow(hwnd);
-        var appWindow = AppWindow.GetFromWindowId(windowId);
-        appWindow.Resize(new SizeInt32(widthPx, heightPx));
+        return GetDpiForWindow(hwnd) / 96.0;
+#else
+        return 1.0;
 #endif
+    }
+
+    public static void SetWindowSize(Window window, int widthDip, int heightDip)
+    {
+        try
+        {
+            var scale = GetWindowScale(window);
+            var widthPx = (int)Math.Round(widthDip * scale);
+            var heightPx = (int)Math.Round(heightDip * scale);
+            window.AppWindow.Resize(new SizeInt32(widthPx, heightPx));
+        }
+        catch { }
     }
 
     public static void RestoreWindowState(Window window, AppSettings settings)
     {
-#if WINDOWS
-        var hwnd = WindowNative.GetWindowHandle(window);
-        var windowId = Win32Interop.GetWindowIdFromWindow(hwnd);
-        var appWindow = AppWindow.GetFromWindowId(windowId);
-
-        int targetW;
-        int targetH;
-        if (settings.WindowWidth is int w && w >= 600 &&
-            settings.WindowHeight is int h && h >= 450)
+        try
         {
-            targetW = w;
-            targetH = h;
-        }
-        else
-        {
-            var scale = GetDpiForWindow(hwnd) / 96.0;
-            targetW = (int)Math.Round(1150 * scale);
-            targetH = (int)Math.Round(780 * scale);
-        }
+            var appWindow = window.AppWindow;
 
-        DisplayArea display = settings.WindowX is int x && settings.WindowY is int y
-            ? DisplayArea.GetFromPoint(new PointInt32(x + targetW / 2, y + targetH / 2), DisplayAreaFallback.Primary)
-            : DisplayArea.GetFromWindowId(windowId, DisplayAreaFallback.Primary);
+            int targetW;
+            int targetH;
+            if (settings.WindowWidth is int w && w >= 600 &&
+                settings.WindowHeight is int h && h >= 450)
+            {
+                targetW = w;
+                targetH = h;
+            }
+            else
+            {
+                var scale = GetWindowScale(window);
+                targetW = (int)Math.Round(1150 * scale);
+                targetH = (int)Math.Round(780 * scale);
+            }
 
-        var work = display.WorkArea;
-        int clampedW = Math.Min(targetW, work.Width);
-        int clampedH = Math.Min(targetH, work.Height);
-        int centeredX = work.X + Math.Max(0, (work.Width - clampedW) / 2);
-        int centeredY = work.Y + Math.Max(0, (work.Height - clampedH) / 2);
-        appWindow.MoveAndResize(new RectInt32(centeredX, centeredY, clampedW, clampedH));
+            DisplayArea display = settings.WindowX is int x && settings.WindowY is int y
+                ? DisplayArea.GetFromPoint(new PointInt32(x + targetW / 2, y + targetH / 2), DisplayAreaFallback.Primary)
+                : DisplayArea.GetFromWindowId(appWindow.Id, DisplayAreaFallback.Primary);
 
-        if ((settings.IsMaximized ?? true) && appWindow.Presenter is OverlappedPresenter presenter)
-        {
-            presenter.Maximize();
+            var work = display.WorkArea;
+            int clampedW = Math.Min(targetW, work.Width);
+            int clampedH = Math.Min(targetH, work.Height);
+            int centeredX = work.X + Math.Max(0, (work.Width - clampedW) / 2);
+            int centeredY = work.Y + Math.Max(0, (work.Height - clampedH) / 2);
+            appWindow.MoveAndResize(new RectInt32(centeredX, centeredY, clampedW, clampedH));
+
+            if ((settings.IsMaximized ?? true) && appWindow.Presenter is OverlappedPresenter presenter)
+            {
+                presenter.Maximize();
+            }
         }
-#endif
+        catch { }
     }
 
     public static void SaveWindowState(Window window)
     {
-#if WINDOWS
-        var hwnd = WindowNative.GetWindowHandle(window);
-        var windowId = Win32Interop.GetWindowIdFromWindow(hwnd);
-        var appWindow = AppWindow.GetFromWindowId(windowId);
-        var settings = SettingsManager.LoadSettings();
-
-        bool isMaximized = appWindow.Presenter is OverlappedPresenter p && p.State == OverlappedPresenterState.Maximized;
-        settings.IsMaximized = isMaximized;
-
-        if (!isMaximized)
+        try
         {
-            var pos = appWindow.Position;
-            var size = appWindow.Size;
-            if (size.Width >= 600 && size.Height >= 450)
-            {
-                settings.WindowX = pos.X;
-                settings.WindowY = pos.Y;
-                settings.WindowWidth = size.Width;
-                settings.WindowHeight = size.Height;
-            }
-        }
+            var appWindow = window.AppWindow;
+            var settings = SettingsManager.LoadSettings();
 
-        SettingsManager.SaveSettings(settings);
-#endif
+            bool isMaximized = appWindow.Presenter is OverlappedPresenter p && p.State == OverlappedPresenterState.Maximized;
+            settings.IsMaximized = isMaximized;
+
+            if (!isMaximized)
+            {
+                var pos = appWindow.Position;
+                var size = appWindow.Size;
+                if (size.Width >= 600 && size.Height >= 450)
+                {
+                    settings.WindowX = pos.X;
+                    settings.WindowY = pos.Y;
+                    settings.WindowWidth = size.Width;
+                    settings.WindowHeight = size.Height;
+                }
+            }
+
+            SettingsManager.SaveSettings(settings);
+        }
+        catch { }
     }
 
     /// <summary>

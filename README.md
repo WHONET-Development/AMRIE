@@ -36,7 +36,7 @@ AMRIE automates the interpretation of quantitative antimicrobial susceptibility 
 
 AMRIE is engineered to serve three distinct clinical and informatics workflows:
 
-1. **Interactive Desktop Use (`AMRIE.WinUI` & `AMRIE.WinForms`):**
+1. **Interactive Desktop Use (`AMRIE.WinUI`, `AMRIE.Desktop`, & `AMRIE.WinForms`):**
    - Perform ad-hoc single-isolate susceptibility lookups across organisms, antibiotics, test methods, host species, and infection sites.
    - Run batch interpretations on whole laboratory data files with live progress tracking.
    - Explore and filter the underlying organism taxonomies, antibiotic catalogs, clinical breakpoints, intrinsic resistance tables, and expert rules.
@@ -54,6 +54,7 @@ AMRIE is engineered to serve three distinct clinical and informatics workflows:
 flowchart TD
     subgraph Clients["User & Integration Interfaces"]
         WinUI["AMRIE.WinUI<br/>(WinUI 3 Desktop App)"]
+        Desktop["AMRIE.Desktop<br/>(Cross-Platform Uno/Skia App)"]
         WinForms["AMRIE.WinForms<br/>(Legacy WinForms App)"]
         CLI["AMRIE.CLI<br/>(Command-Line Interface)"]
         External["3rd-Party LIS / WHONET<br/>(External .NET Consumers)"]
@@ -75,6 +76,7 @@ flowchart TD
     end
 
     WinUI --> Lib
+    Desktop --> Lib
     WinForms --> Lib
     CLI --> Lib
     External --> Lib
@@ -88,6 +90,7 @@ flowchart TD
 | **`AMRIE.Library`** | `net10.0`, `net48` | Core AST interpretation engine, resource loaders, bounded file streaming, and caching. |
 | **`AMRIE.CLI`** | `net10.0` | Command-line tool (`AMRIE.CLI.exe`) for batch file processing and single-measurement lookups. |
 | **`AMRIE.WinUI`** | `net10.0-windows10.0.26100.0` | Modern Fluent Design desktop application built on WinUI 3 and Windows App SDK. |
+| **`AMRIE.Desktop`** | `net10.0-desktop` | Cross-platform desktop application (Windows, Linux, macOS) sharing `AMRIE.WinUI` views via Uno Platform and Skia. |
 | **`AMRIE.WinUI.Installer`** | WiX v5 (`x64`, `ARM64`) | Self-contained Windows Installer (MSI) bundling the WinUI 3 GUI, CLI, resources, and licenses. |
 | **`AMRIE.WinForms`** | `net10.0-windows7.0` | Classic Windows Forms desktop interface retained for legacy workflows. |
 | **`AMRIE.WinForms.Installer`** | WiX v5 (`x64`, `ARM64`) | Framework-dependent Windows Installer (MSI) for the WinForms desktop suite. |
@@ -192,8 +195,11 @@ IO_Library.InterpretDataFileBounded(null, workArgs);
 
 ### Common Commands
 ```powershell
-# Build and launch the WinUI 3 desktop application
+# Build and launch the WinUI 3 desktop application (Windows)
 .\BuildAndRun.ps1
+
+# Build and launch the cross-platform Uno/Skia desktop application (Windows, Linux, macOS)
+dotnet run --project "AMRIE.Desktop/AMRIE.Desktop.csproj"
 
 # Run the xUnit test suite
 dotnet test "AMRIE.Library.Tests\AMRIE.Library.Tests.csproj"

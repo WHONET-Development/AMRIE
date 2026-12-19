@@ -26,7 +26,7 @@ public static class MarkdownViewerHelper
     private static readonly SolidColorBrush DividerBrush = new(Color.FromArgb(48, 128, 128, 128));
     private static readonly SolidColorBrush TableBorderBrush = new(Color.FromArgb(64, 128, 128, 128));
     private static readonly SolidColorBrush TableHeaderBrush = new(Color.FromArgb(24, 128, 128, 128));
-    private static readonly FontFamily MonospaceFont = new("Consolas");
+    private static readonly FontFamily MonospaceFont = new("Consolas, Menlo, DejaVu Sans Mono, monospace");
 
     public static UIElement BuildMarkdownView(string markdown, string baseDirectory)
     {
