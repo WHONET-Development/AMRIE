@@ -119,6 +119,39 @@ namespace AMRIE.Library
         }
 
         /// <summary>
+        /// The breakpoint selected for one antibiotic field of this isolate: the most applicable one for its organism, the guideline and
+        /// test in the field name, and the prioritized breakpoint types and sites of infection. It tells the caller which breakpoint
+        /// type, host, site of infection and organism group stand behind an interpretation.
+        /// Null when the field has no breakpoint, no numeric value, or is not an antibiotic field of this isolate.
+        /// An intrinsic resistance rule or an expert rule may decide the interpretation instead of this breakpoint.
+        /// </summary>
+        /// <param name="antibioticFullCode"></param>
+        /// <returns></returns>
+        public Breakpoint GetBreakpoint(string antibioticFullCode)
+        {
+            if (antibioticFullCode != null && ApplicableAntibioticSpecificRules.TryGetValue(antibioticFullCode, out AntibioticSpecificInterpretationRules rules))
+                return rules.SelectedBreakpoint;
+
+            return null;
+        }
+
+        /// <summary>
+        /// The breakpoint selected for each antibiotic field of this isolate that has one. See <see cref="GetBreakpoint"/>.
+        /// </summary>
+        /// <returns></returns>
+        public Dictionary<string, Breakpoint> GetAllBreakpoints()
+        {
+            Dictionary<string, Breakpoint> breakpoints = [];
+            foreach (KeyValuePair<string, AntibioticSpecificInterpretationRules> rules in ApplicableAntibioticSpecificRules)
+            {
+                if (rules.Value.SelectedBreakpoint != null)
+                    breakpoints.Add(rules.Key, rules.Value.SelectedBreakpoint);
+            }
+
+            return breakpoints;
+        }
+
+        /// <summary>
         /// Returns a single interpretation
         /// </summary>
         /// <param name="interpretationConfig"></param>

@@ -93,6 +93,13 @@ namespace AMRIE.Library
 
         private readonly Breakpoint MostApplicableBreakpoint;
 
+        /// <summary>
+        /// The breakpoint selected for this organism and test under the prioritized breakpoint types and sites of infection.
+        /// Null when there is none, or when the result has no numeric value to compare.
+        /// An intrinsic resistance rule, when one applies, decides the interpretation instead of this breakpoint.
+        /// </summary>
+        public Breakpoint SelectedBreakpoint => MostApplicableBreakpoint;
+
         internal const int MaxBreakpointCacheEntries = 262144;
         internal const long MaxBreakpointCacheCharacters = 16777216;
         private static readonly BoundedCache<(string Organism, string Guideline, int Year, string SelectionKey), Breakpoint> BreakpointLookup =

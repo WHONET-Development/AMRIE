@@ -35,7 +35,7 @@ public class InterpretationConfiguration
 | `UseIntrinsicResistanceRules` | `bool` | `true` | When `true`, intrinsic resistance phenotype rules are applied before breakpoint evaluation. |
 | `EnabledExpertInterpretationRules` | `List<string>` | `null` | Codes of enabled expert rules. `null` = all defaults active; empty list = all expert rules disabled. |
 | `GuidelineYear` | `long` | `0` | Breakpoint table edition year. `0` resolves to the current bundled year at runtime. |
-| `PrioritizedBreakpointTypes` | `List<string>` | `null` | Ordered preference list for breakpoint type selection (e.g., `["Human", "Animal", "ECOFF"]`). `null` = no filtering, all types eligible. |
+| `PrioritizedBreakpointTypes` | `List<string>` | `null` | Ordered preference list for breakpoint type selection (e.g., `["Human", "Animal", "ECOFF"]`). An entry may name one host, as in `"Animal: Dogs"` (`Breakpoint.BreakpointTypes.ForHost`). `null` = no filtering, all types eligible. |
 | `PrioritizedSitesOfInfection` | `List<string>` | `null` | Ordered preference list for site-of-infection breakpoint selection. `null` = default engine order applies. |
 | `DisabledSitesOfInfection` | `List<string>` | `null` | Sites of infection to exclude entirely. `null` or empty = no sites disabled. |
 | `HorizontalAntibioticResults` | `bool` | `true` | When `true`, output is wide format (one row per isolate with `_INTERP` columns). When `false`, output is tall/vertical format (one row per antibiotic measurement). |
@@ -209,6 +209,37 @@ public Dictionary<string, string> GetAllInterpretations()
 ```
 
 **Returns:** `Dictionary<string, string>` — antibiotic field name → interpretation code.
+
+---
+
+#### `GetBreakpoint(string)` and `GetAllBreakpoints()`
+
+```csharp
+public Breakpoint GetBreakpoint(string antibioticFullCode)
+public Dictionary<string, Breakpoint> GetAllBreakpoints()
+```
+
+The breakpoint selected for an antibiotic field of this isolate, so a caller can tell which breakpoint type, host, site of infection and organism group stand behind an interpretation. `GetBreakpoint` returns `null` when the field has no breakpoint or no numeric value; `GetAllBreakpoints` lists only the fields that have one. An intrinsic resistance rule or an expert rule may decide the interpretation instead of the breakpoint.
+
+```csharp
+IsolateInterpretation isolate = new(row, [.. row.Keys], [], [], guidelineYear: 2026,
+    prioritizedBreakpointTypes: [Breakpoint.BreakpointTypes.ForHost("Animal", "Dogs"), "Human"]);
+
+string interpretation = isolate.GetAllInterpretations()["ENR_NM"];
+Breakpoint used = isolate.GetBreakpoint("ENR_NM");   // used.HOST == "Dogs", used.SITE_OF_INFECTION, used.ORGANISM_CODE ...
+```
+
+---
+
+## `Breakpoint` — hosts
+
+```csharp
+public static string Breakpoint.BreakpointTypes.ForHost(string breakpointType, string host)   // "Animal: Dogs"
+public static void Breakpoint.BreakpointTypes.Parse(string entry, out string breakpointType, out string host)
+public static List<string> Breakpoint.GetHosts(string breakpointType = "Animal", int guidelineYear = -1)
+```
+
+`ForHost` builds an entry for a prioritized list of breakpoint types that selects one host only. `GetHosts` lists the hosts that have breakpoints of a type, optionally in one guideline year. See [`PrioritizedBreakpointTypes`](configuration-schema.md#prioritizedbreakpointtypes).
 
 ---
 

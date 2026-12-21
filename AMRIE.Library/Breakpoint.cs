@@ -20,6 +20,46 @@ namespace AMRIE.Library
             public const string Animal = "Animal";
             public const string ECOFF = "ECOFF";
             public const string IntrinsicResistance = "Intrinsic";
+
+            /// <summary>
+            /// Separates a breakpoint type from a host in an entry of a prioritized list of breakpoint types, as in "Animal: Dogs".
+            /// </summary>
+            public const char HostSeparator = ':';
+
+            /// <summary>
+            /// An entry for a prioritized list of breakpoint types that selects the breakpoints of one host only, for example "Animal: Dogs".
+            /// A type on its own ("Animal") selects every host.
+            /// </summary>
+            /// <param name="breakpointType"></param>
+            /// <param name="host">The host as the breakpoint table names it. See <see cref="GetHosts"/>.</param>
+            /// <returns></returns>
+            public static string ForHost(string breakpointType, string host)
+            {
+                return string.Format("{0}{1} {2}", breakpointType, HostSeparator, host);
+            }
+
+            /// <summary>
+            /// Splits an entry of a prioritized list of breakpoint types into its type and, where one is given, its host.
+            /// </summary>
+            /// <param name="entry">"Animal", or "Animal: Dogs".</param>
+            /// <param name="breakpointType"></param>
+            /// <param name="host">Null when the entry names no host, which means any host.</param>
+            public static void Parse(string entry, out string breakpointType, out string host)
+            {
+                int separator = entry == null ? -1 : entry.IndexOf(HostSeparator);
+                if (separator < 0)
+                {
+                    breakpointType = entry;
+                    host = null;
+                    return;
+                }
+
+                breakpointType = entry.Substring(0, separator).Trim();
+                host = entry.Substring(separator + 1).Trim();
+
+                if (host.Length == 0)
+                    host = null;
+            }
         }
 
         public class SiteOfInfection
@@ -182,6 +222,22 @@ namespace AMRIE.Library
         #region Public
 
         /// <summary>
+        /// The hosts that have breakpoints of a type, in alphabetical order. These are the names that
+        /// <see cref="BreakpointTypes.ForHost"/> accepts.
+        /// </summary>
+        /// <param name="breakpointType"></param>
+        /// <param name="guidelineYear">Only hosts with breakpoints in this guideline year. Any year when omitted.</param>
+        /// <returns></returns>
+        public static List<string> GetHosts(string breakpointType = BreakpointTypes.Animal, int guidelineYear = -1)
+        {
+            return [.. Breakpoints.
+                Where(b => b.BREAKPOINT_TYPE == breakpointType && (guidelineYear < 0 || b.YEAR == guidelineYear) && !string.IsNullOrWhiteSpace(b.HOST)).
+                Select(b => b.HOST.Trim()).
+                Distinct(StringComparer.OrdinalIgnoreCase).
+                OrderBy(host => host, StringComparer.OrdinalIgnoreCase)];
+        }
+
+        /// <summary>
         /// Generate a sorted list of applicable breakpoints given the arguments.
         /// This is the LINQ implementation of the Resources\Breakpoints.sql query.
         /// </summary>
@@ -193,6 +249,12 @@ namespace AMRIE.Library
         /// <param name="prioritizedWhonetAbxFullDrugCodes"></param>
         /// <param name="returnFirstBreakpointOnly"></param>
         /// <returns></returns>
+        /// <remarks>
+        /// An entry of <paramref name="prioritizedBreakpointTypes"/> is a breakpoint type ("Animal": every host) or a type with one host
+        /// ("Animal: Dogs", see <see cref="BreakpointTypes.ForHost"/>). A breakpoint takes the position of the first entry it matches,
+        /// so types and hosts can be put in any order: ["Animal: Dogs", "Human", "Animal: Cats", "ECOFF"].
+        /// Without a host, the hosts of a type are taken in alphabetical order, as before.
+        /// </remarks>
         public static List<Breakpoint> GetApplicableBreakpoints(
             string whonetOrganismCode, List<Breakpoint> userDefinedBreakpoints, List<string> prioritizedGuidelines = null,
             List<int> prioritizedGuidelineYears = null, List<string> prioritizedBreakpointTypes = null,
@@ -215,6 +277,9 @@ namespace AMRIE.Library
             }
 
             prioritizedSitesOfInfection ??= [.. Constants.SitesOfInfection.DefaultOrder];
+
+            // Each entry is a breakpoint type, optionally restricted to one host.
+            (string Type, string Host)[] breakpointTypeEntries = ParseBreakpointTypeEntries(prioritizedBreakpointTypes);
 
             Organism o = Organism.CurrentOrganisms[whonetOrganismCode];
 
@@ -240,7 +305,7 @@ namespace AMRIE.Library
                 from Breakpoint thisBreakpoint in breakpointCandidates.Concat(userDefinedBreakpoints)
                 where prioritizedGuidelineYears is null || prioritizedGuidelineYears.Contains(thisBreakpoint.YEAR) || thisBreakpoint.GUIDELINES == Antibiotic.GuidelineNames.UserDefined
                 where prioritizedGuidelines is null || prioritizedGuidelines.Contains(thisBreakpoint.GUIDELINES) || thisBreakpoint.GUIDELINES == Antibiotic.GuidelineNames.UserDefined
-                where prioritizedBreakpointTypes is null || prioritizedBreakpointTypes.Contains(thisBreakpoint.BREAKPOINT_TYPE)
+                where breakpointTypeEntries is null || GetBreakpointTypeIndex(breakpointTypeEntries, thisBreakpoint) >= 0
                 where prioritizedSitesOfInfection.Any((requestedSite) =>
                              // Handle blank sites of infection from the breakpoint with the Blank constant (which is not an empty string).
                              thisBreakpoint.SITES_OF_INFECTION.
@@ -280,7 +345,7 @@ namespace AMRIE.Library
                             thisBreakpoint.BREAKPOINT_TYPE == BreakpointTypes.Human ? 1 :
                             thisBreakpoint.BREAKPOINT_TYPE == BreakpointTypes.Animal ? 2 :
                             thisBreakpoint.BREAKPOINT_TYPE == BreakpointTypes.ECOFF ? 3 : 4
-                        ) : prioritizedBreakpointTypes.IndexOf(thisBreakpoint.BREAKPOINT_TYPE)
+                        ) : GetBreakpointTypeIndex(breakpointTypeEntries, thisBreakpoint)
                     ), thisBreakpoint.HOST, (
                         thisBreakpoint.ORGANISM_CODE_TYPE == nameof(o.SEROVAR_GROUP) ? 1 :
                         thisBreakpoint.ORGANISM_CODE_TYPE == nameof(o.WHONET_ORG_CODE) ? 2 :
@@ -550,6 +615,46 @@ namespace AMRIE.Library
                 nameof(Organism.ANAEROBE) => organism.ANAEROBE && code == Constants.OrganismGroups.Anaerobes,
                 _ => false
             };
+        }
+
+        /// <summary>
+        /// Splits each entry of the prioritized breakpoint types into its type and optional host. Null when there is no list.
+        /// </summary>
+        /// <param name="prioritizedBreakpointTypes"></param>
+        /// <returns></returns>
+        private static (string Type, string Host)[] ParseBreakpointTypeEntries(List<string> prioritizedBreakpointTypes)
+        {
+            if (prioritizedBreakpointTypes is null)
+                return null;
+
+            (string Type, string Host)[] entries = new (string Type, string Host)[prioritizedBreakpointTypes.Count];
+            for (int x = 0; x < entries.Length; x++)
+            {
+                BreakpointTypes.Parse(prioritizedBreakpointTypes[x], out string breakpointType, out string host);
+                entries[x] = (breakpointType, host);
+            }
+
+            return entries;
+        }
+
+        /// <summary>
+        /// The position of the first prioritized entry that this breakpoint matches: its type, and its host when the entry names one.
+        /// Returns -1 when no entry matches, which means that the breakpoint was not asked for.
+        /// </summary>
+        /// <param name="breakpointTypeEntries"></param>
+        /// <param name="breakpoint"></param>
+        /// <returns></returns>
+        private static int GetBreakpointTypeIndex((string Type, string Host)[] breakpointTypeEntries, Breakpoint breakpoint)
+        {
+            for (int x = 0; x < breakpointTypeEntries.Length; x++)
+            {
+                if (breakpointTypeEntries[x].Type == breakpoint.BREAKPOINT_TYPE
+                    && (breakpointTypeEntries[x].Host is null
+                        || string.Equals(breakpointTypeEntries[x].Host, breakpoint.HOST?.Trim(), StringComparison.OrdinalIgnoreCase)))
+                    return x;
+            }
+
+            return -1;
         }
 
         /// <summary>

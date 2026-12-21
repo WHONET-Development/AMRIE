@@ -5,6 +5,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased] - 2026-12-18
+
+### Added - `AMRIE.Library`
+
+- **A prioritized breakpoint type may name one host.** An entry of `PrioritizedBreakpointTypes` can be `"Animal: Dogs"` (`Breakpoint.BreakpointTypes.ForHost`, `Parse`). It selects that host's breakpoints only, and hosts and types can be mixed in any order, for example `["Animal: Dogs", "Human", "Animal: Cats", "ECOFF"]`. A breakpoint takes the position of the first entry it matches. Works in the library, the CLI configuration file and the user interfaces' configuration without other changes.
+  - Before, the host could not be chosen: among animal breakpoints the first host in alphabetical order was used for every isolate. `"Animal"` on its own still behaves that way, so existing configurations give the same results.
+- `Breakpoint.GetHosts(breakpointType, guidelineYear)` lists the hosts that have breakpoints.
+- `IsolateInterpretation.GetBreakpoint(field)` and `GetAllBreakpoints()` return the breakpoint selected for a field, and `AntibioticSpecificInterpretationRules.SelectedBreakpoint` exposes it for one test. A caller can now report the breakpoint type, host, site of infection and organism group behind an interpretation.
+- Tests: `HostBreakpointTests` (12 cases).
+
+---
+
 ## [Unreleased] - 2026-11-12
 
 ### Added & Improved - `AMRIE.WinUI`

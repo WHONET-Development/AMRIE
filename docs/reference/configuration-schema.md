@@ -119,6 +119,16 @@ Ordered preference list for `BREAKPOINT_TYPE` selection. The engine tries each t
 
 **Example:** `["Human", "Animal", "ECOFF"]` — prefer human breakpoints; fall back to animal, then ECOFF.
 
+**One host only.** An entry may name a host after a colon: `"Animal: Dogs"` selects the dog breakpoints and no other animal's. `"Animal"` on its own selects every host, and among them the first in alphabetical order is used. Hosts and types can be mixed in any order, and a breakpoint takes the position of the first entry it matches:
+
+| Example | Meaning |
+| :------ | :------ |
+| `["Animal: Dogs", "Human"]` | Dog breakpoints; where there is none, human breakpoints |
+| `["Animal: Dogs", "Animal: Cats", "ECOFF"]` | Dog, then cat, then ECOFF |
+| `["Animal: Dogs", "Human", "Animal"]` | Dog, then human, then any other animal host |
+
+Animal breakpoints are sparse, and no guideline says what to use when a host has none: another animal's breakpoint, a human one or an ECOFF. The order is therefore the user's choice. Host names are those of the `HOST` column of the breakpoint table (`Breakpoint.GetHosts()`); they are compared without regard to case.
+
 > [!NOTE]
 > An empty array `[]` is normalized to `null` by `ReadConfiguration()`.
 
