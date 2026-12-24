@@ -46091,7 +46091,7 @@ CLSI	2026	DISK	15µg	SVI	SPECIES_GROUP	Human	Human		Table 2H-2	11	ERY	ERY_ND15	1
 CLSI	2026	DISK	75/10-15µg	pae	WHONET_ORG_CODE	Human	Human		Table 2B-1	4	TCC	TCC_ND75	15	16-23		24					
 CLSI	2026	MIC		ban	WHONET_ORG_CODE	Human	Human		M45 Table 21		PEN	PEN_NM	1			0.5					
 CLSI	2026	DISK	10µg	AC-	GENUS_CODE	Human	Human		Table 2B-2		ETP	ETP_ND10									
-CLSI	2026	DISK	10µg	AER	GENUS_CODE	Human	Human		M45 Table 2		ETP	ETP_ND10	15	16-18		19					
+CLSI	2026	DISK	10µg	AER	GENUS_CODE	Human	Human		M45 Table 2		ETP	ETP_ND10	18	19-21		22				2026-12-23	
 CLSI	2026	DISK	10µg	hpi	WHONET_ORG_CODE	Human	Human		Table 2E	24	ETP	ETP_ND10		-		19					
 CLSI	2026	MIC		AC-	GENUS_CODE	Human	Human		Table 2B-2	17	AMK	AMK_NM	32	16		8				2026-02-19	
 CLSI	2026	MIC		pae	WHONET_ORG_CODE	Human	Human	Uncomplicated urinary tract infection	Table 2B-1	16	AMK	AMK_NM	64	32		16				2024-05-22	
@@ -46372,7 +46372,7 @@ CLSI	2026	DISK	10µg	PS-	GENUS_CODE	Human	Human				ETP	ETP_ND10
 CLSI	2026	DISK	10µg	spn	WHONET_ORG_CODE	Human	Human		Table 2G	20	ETP	ETP_ND10									
 CLSI	2026	DISK	30µg	BS-	SPECIES_GROUP	Human	Human		Table 2H-1	15	TCY	TCY_ND30	18	19-22		23				2024-04-16	
 CLSI	2026	DISK	10µg	SVI	SPECIES_GROUP	Human	Human		Table 2H-2	7	ETP	ETP_ND10									
-CLSI	2026	DISK	30µg	AER	GENUS_CODE	Human	Human		M45 Table 2		FEP	FEP_ND30	14	15-17		18					
+CLSI	2026	DISK	30µg	AER	GENUS_CODE	Human	Human		M45 Table 2		FEP	FEP_ND30	18	19-24		25				2026-12-23	
 CLSI	2026	DISK	30µg	hpi	WHONET_ORG_CODE	Human	Human		Table 2E	11	FEP	FEP_ND30		-		26					
 CLSI	2026	DISK	30µg	ngo	WHONET_ORG_CODE	Human	Human		Table 2F	6	FEP	FEP_ND30		-		31					
 CLSI	2026	DISK	30µg	spn	WHONET_ORG_CODE	Human	Human		Table 2G	7	FEP	FEP_ND30									
@@ -46410,7 +46410,7 @@ CLSI	2026	DISK	5µg	hpi	WHONET_ORG_CODE	Human	Human		Table 2E	38	GRX	GRX_ND5		-	
 CLSI	2026	DISK	5µg	BS-	SPECIES_GROUP	Human	Human		Table 2H-1	19	GRX	GRX_ND5	15	16-18		19				2024-04-16	
 CLSI	2026	DISK	5µg	SVI	SPECIES_GROUP	Human	Human		Table 2H-2	19	GRX	GRX_ND5	15	16-18		19					
 CLSI	2026	DISK	1.25/23.75µg	PAS	GENUS_CODE	Human	Human		M45 Table 17		SXT	SXT_ND1_2		-		24					
-CLSI	2026	DISK	10µg	AER	GENUS_CODE	Human	Human		M45 Table 2		IPM	IPM_ND10	13	14-15		16					
+CLSI	2026	DISK	10µg	AER	GENUS_CODE	Human	Human		M45 Table 2		IPM	IPM_ND10	19	20-22		23				2026-12-23	
 CLSI	2026	DISK	10µg	hpi	WHONET_ORG_CODE	Human	Human		Table 2E	25	IPM	IPM_ND10		-		16					
 CLSI	2026	DISK	10µg	spn	WHONET_ORG_CODE	Human	Human		Table 2G	21	IPM	IPM_ND10									
 CLSI	2026	DISK	30µg	PAS	GENUS_CODE	Human	Human		M45 Table 17		TCY	TCY_ND30		-		23					
@@ -46434,7 +46434,7 @@ CLSI	2026	DISK	10µg	spn	WHONET_ORG_CODE	Human	Human		Table 2G	2	PNV	PNV_ND10
 CLSI	2026	DISK	5µg	pma	WHONET_ORG_CODE	Human	Human		Table 2B-4	4	LVX	LVX_ND5	13	14-16		17					
 CLSI	2026	DISK	30µg	hpi	WHONET_ORG_CODE	Human	Human		Table 2E	10	MAN	MAN_ND30									
 CLSI	2026	DISK	15µg	STA	GENUS_CODE	Human	Human		Table 2C	43	AZM	AZM_ND15	13	14-17		18					
-CLSI	2026	DISK	10µg	AER	GENUS_CODE	Human	Human		M45 Table 2		MEM	MEM_ND10	13	14-15		16					
+CLSI	2026	DISK	10µg	AER	GENUS_CODE	Human	Human		M45 Table 2		MEM	MEM_ND10	19	20-22		23				2026-12-23	
 CLSI	2026	DISK	10µg	hpi	WHONET_ORG_CODE	Human	Human		Table 2E	23	MEM	MEM_ND10		-		20					
 CLSI	2026	DISK	10µg	nme	WHONET_ORG_CODE	Human	Human		Table 2I	5	MEM	MEM_ND10				30					
 CLSI	2026	DISK	10µg	spn	WHONET_ORG_CODE	Human	Human		Table 2G	19	MEM	MEM_ND10									
@@ -46846,7 +46846,7 @@ CLSI	2026	MIC		nme	WHONET_ORG_CODE	Human	Human		Table 2I	13	SXT	SXT_NM	0.5	0.25	
 CLSI	2026	MIC		PAS	GENUS_CODE	Human	Human		M45 Table 17		SXT	SXT_NM				0.5					
 CLSI	2026	MIC		ppm	WHONET_ORG_CODE	Human	Human		M45 Table 21		SXT	SXT_NM	4			2					
 CLSI	2026	MIC		spn	WHONET_ORG_CODE	Human	Human		Table 2G	40	SXT	SXT_NM	4	1-2		0.5				2024-05-22	
-CLSI	2026	MIC		BS-	SPECIES_GROUP	Human	Human		Table 2H-1		SXT	SXT_NM	2			0.5				2026-02-20	
+CLSI	2026	MIC		BS-	SPECIES_GROUP	Human	Human		Table 2H-1		SXT	SXT_NM	2	1		0.5				2026-12-23	
 CLSI	2026	MIC		yep	WHONET_ORG_CODE	Human	Human		M45 Table 21	9	SXT	SXT_NM	4			2					
 CLSI	2026	MIC		AC-	GENUS_CODE	Human	Human		Table 2B-2	15	SXT	SXT_NM	4			2					
 CLSI	2026	MIC		pma	WHONET_ORG_CODE	Human	Human		Table 2B-4	5	SXT	SXT_NM	4			2					
@@ -47022,7 +47022,7 @@ CLSI	2026	MIC		AER	GENUS_CODE	Human	Human		M45 Table 3		AMK	AMK_NM	64	32		16				
 CLSI	2026	MIC		AER	GENUS_CODE	Human	Human		M45 Table 3		GEN	GEN_NM	16	8		4				2024-05-22	
 CLSI	2026	MIC		AER	GENUS_CODE	Human	Human		M45 Table 3		TCY	TCY_NM	16	8		4				2024-05-22	
 CLSI	2026	MIC		AER	GENUS_CODE	Human	Human		M45 Table 3		CIP	CIP_NM	4	2		1				2024-05-22	
-CLSI	2026	MIC		AER	GENUS_CODE	Human	Human		M45 Table 3		LVX	LVX_NM	4			2					
+CLSI	2026	MIC		AER	GENUS_CODE	Human	Human		M45 Table 3		LVX	LVX_NM	8	4		2				2026-12-23	
 CLSI	2026	MIC		AER	GENUS_CODE	Human	Human		M45 Table 3		SXT	SXT_NM	4			2					
 CLSI	2026	MIC		AER	GENUS_CODE	Human	Human		M45 Table 3		CHL	CHL_NM	32	16		8				2024-05-22	
 CLSI	2026	MIC		BCS	GENUS_CODE	Human	Human		M45 Table 4		MEM	MEM_NM	16	8		4				2024-05-22	
@@ -47049,7 +47049,7 @@ CLSI	2026	MIC		LAT	GENUS_CODE	Human	Human		M45 Table 12		PEN	PEN_NM	4	2		1				20
 CLSI	2026	MIC		LAT	GENUS_CODE	Human	Human		M45 Table 12		AMP	AMP_NM	4	2		1				2024-05-22	
 CLSI	2026	MIC		LAT	GENUS_CODE	Human	Human		M45 Table 12		CRO	CRO_NM	4	2		1				2024-05-22	
 CLSI	2026	MIC		LAT	GENUS_CODE	Human	Human		M45 Table 12		MEM	MEM_NM	1	0.5		0.25				2024-05-22	
-CLSI	2026	MIC		LAT	GENUS_CODE	Human	Human		M45 Table 12		VAN	VAN_NM	4			2					
+CLSI	2026	MIC		LAT	GENUS_CODE	Human	Human		M45 Table 12		VAN	VAN_NM				2				2026-12-23	
 CLSI	2026	MIC		LAT	GENUS_CODE	Human	Human		M45 Table 12		TCY	TCY_NM	8	4		2				2024-05-22	
 CLSI	2026	MIC		LAT	GENUS_CODE	Human	Human		M45 Table 12		ERY	ERY_NM	8	1-4		0.5				2024-05-22	
 CLSI	2026	MIC		LAT	GENUS_CODE	Human	Human		M45 Table 12		CLI	CLI_NM	4	1-2		0.5				2024-05-22	
@@ -47737,7 +47737,7 @@ CLSI	2026	DISK	30µg	EBC	FAMILY_CODE	Human	Human		Table 2A-1		PLZ	PLZ_ND30	14	15
 CLSI	2026	MIC		EBC	FAMILY_CODE	Human	Human		Table 2A-1		PLZ	PLZ_NM	8	4		2				2024-05-22	
 CLSI	2026	MIC		MTX	SPECIES_GROUP	Human	Human		M24 Table 1		ETH	ETH_NM	8	4		2			2023-04-12	2024-05-22	
 CLSI	2026	MIC		MTX	SPECIES_GROUP	Human	Human		M24 Table 1		INH	INH_NM	0.25			0.125			2023-04-12		
-CLSI	2026	MIC		MTX	SPECIES_GROUP	Human	Human		M24 Table 1		INH	INH_NM	1			0.5			2023-04-12		
+CLSI	2026	MIC		MTX	SPECIES_GROUP	Human	Human		M24 Table 1		RIF	RIF_NM	1			0.5			2023-04-12	2026-12-23	
 CLSI	2026	MIC		MAX	SPECIES_GROUP	Human	Human	Intravenous	M24 Table 3		AMK	AMK_NM	64	32		16			2023-04-12	2024-05-22	
 CLSI	2026	MIC		MAX	SPECIES_GROUP	Human	Human	Liposomal, Inhaled	M24 Table 3		AMK	AMK_NM	128			64			2023-04-12		
 CLSI	2026	MIC		MAX	SPECIES_GROUP	Human	Human		M24 Table 3		CLR	CLR_NM	32	16		8			2023-04-12	2024-05-22	
@@ -48285,8 +48285,8 @@ CLSI	2026	MIC		SAL	GENUS_CODE	Human	Human		Table 2A-2		NET	NET_NM							2024-04-
 CLSI	2026	DISK	10µg	SAL	GENUS_CODE	Human	Human		Table 2A-2		STR	STR_ND10							2024-04-15		Block EBC rules from unintentionally applying to SAL, SHI.
 CLSI	2026	DISK	30µg	SAL	GENUS_CODE	Human	Human		Table 2A-2		TCY	TCY_ND30	11	12-14		15			2024-04-15		
 CLSI	2026	MIC		SAL	GENUS_CODE	Human	Human		Table 2A-2		TCY	TCY_NM	16	8		4			2024-04-15	2024-05-22	
-CLSI	2026	DISK	30µg	SAL	GENUS_CODE	Human	Human		Table 2A-2		DOX	DOX_ND30							2024-04-15		Block EBC rules from unintentionally applying to SAL, SHI.
-CLSI	2026	MIC		SAL	GENUS_CODE	Human	Human		Table 2A-2		DOX	DOX_NM							2024-04-15		Block EBC rules from unintentionally applying to SAL, SHI.
+CLSI	2026	DISK	30µg	SAL	GENUS_CODE	Human	Human		Table 2A-2		DOX	DOX_ND30	10	11-13		14			2024-04-15	2026-12-23	
+CLSI	2026	MIC		SAL	GENUS_CODE	Human	Human		Table 2A-2		DOX	DOX_NM	16	8		4			2024-04-15	2026-12-23	
 CLSI	2026	DISK	30µg	SAL	GENUS_CODE	Human	Human		Table 2A-2		MNO	MNO_ND30	12	13-15		16			2024-04-15		
 CLSI	2026	MIC		SAL	GENUS_CODE	Human	Human		Table 2A-2		MNO	MNO_NM	16	8		4			2024-04-15	2024-05-22	
 CLSI	2026	DISK	5µg	SAL	GENUS_CODE	Human	Human		Table 2A-2		LVX	LVX_ND5							2024-04-15		Block EBC rules from unintentionally applying to SAL, SHI.
@@ -48409,13 +48409,13 @@ CLSI	2026	MIC		SHI	GENUS_CODE	Human	Human		Table 2A-2		NET	NET_NM							2024-04-
 CLSI	2026	DISK	10µg	SHI	GENUS_CODE	Human	Human		Table 2A-2		STR	STR_ND10							2024-04-15		Block EBC rules from unintentionally applying to SAL, SHI.
 CLSI	2026	DISK	30µg	SHI	GENUS_CODE	Human	Human		Table 2A-2		TCY	TCY_ND30	11	12-14		15			2024-04-15		
 CLSI	2026	MIC		SHI	GENUS_CODE	Human	Human		Table 2A-2		TCY	TCY_NM	16	8		4			2024-04-15	2024-05-22	
-CLSI	2026	DISK	30µg	SHI	GENUS_CODE	Human	Human		Table 2A-2		DOX	DOX_ND30							2024-04-15		Block EBC rules from unintentionally applying to SAL, SHI.
-CLSI	2026	MIC		SHI	GENUS_CODE	Human	Human		Table 2A-2		DOX	DOX_NM							2024-04-15		Block EBC rules from unintentionally applying to SAL, SHI.
+CLSI	2026	DISK	30µg	SHI	GENUS_CODE	Human	Human		Table 2A-2		DOX	DOX_ND30	10	11-13		14			2024-04-15	2026-12-23	
+CLSI	2026	MIC		SHI	GENUS_CODE	Human	Human		Table 2A-2		DOX	DOX_NM	16	8		4			2024-04-15	2026-12-23	
 CLSI	2026	DISK	30µg	SHI	GENUS_CODE	Human	Human		Table 2A-2		MNO	MNO_ND30	12	13-15		16			2024-04-15		
 CLSI	2026	MIC		SHI	GENUS_CODE	Human	Human		Table 2A-2		MNO	MNO_NM	16	8		4			2024-04-15	2024-05-22	
 CLSI	2026	DISK	5µg	SHI	GENUS_CODE	Human	Human		Table 2A-2		CIP	CIP_ND5	21	22-25		26			2024-04-15		
 CLSI	2026	MIC		SHI	GENUS_CODE	Human	Human		Table 2A-2		CIP	CIP_NM	1	0.5		0.25			2024-04-15	2024-05-22	
-CLSI	2026	DISK	5µg	SHI	GENUS_CODE	Human	Human		Table 2A-2		LVX	LVX_ND5							2024-08-07		Block EBC rules from unintentionally applying to SAL, SHI.
+CLSI	2026	DISK	5µg	SHI	GENUS_CODE	Human	Human		Table 2A-2		LVX	LVX_ND5	16	17-20		21			2024-08-07	2026-12-23	
 CLSI	2026	MIC		SHI	GENUS_CODE	Human	Human		Table 2A-2		LVX	LVX_NM	2	1		0.5			2024-04-15	2024-05-22	
 CLSI	2026	DISK	100µg	SHI	GENUS_CODE	Human	Human	Uncomplicated urinary tract infection	Table 2A-2		CIN	CIN_ND100							2024-04-15		Block EBC rules from unintentionally applying to SAL, SHI.
 CLSI	2026	MIC		SHI	GENUS_CODE	Human	Human	Uncomplicated urinary tract infection	Table 2A-2		CIN	CIN_NM							2024-04-15		Block EBC rules from unintentionally applying to SAL, SHI.
@@ -48431,7 +48431,7 @@ CLSI	2026	DISK	30µg	SHI	GENUS_CODE	Human	Human	Uncomplicated urinary tract infe
 CLSI	2026	MIC		SHI	GENUS_CODE	Human	Human	Uncomplicated urinary tract infection	Table 2A-2		NAL	NAL_NM							2024-04-15		Block EBC rules from unintentionally applying to SAL, SHI.
 CLSI	2026	DISK	10µg	SHI	GENUS_CODE	Human	Human	Uncomplicated urinary tract infection	Table 2A-2		NOR	NOR_ND10							2024-04-15		Block EBC rules from unintentionally applying to SAL, SHI.
 CLSI	2026	MIC		SHI	GENUS_CODE	Human	Human	Uncomplicated urinary tract infection	Table 2A-2		NOR	NOR_NM							2024-04-15		Block EBC rules from unintentionally applying to SAL, SHI.
-CLSI	2026	DISK	5µg	SHI	GENUS_CODE	Human	Human		Table 2A-2		OFX	OFX_ND5							2024-08-07		Block EBC rules from unintentionally applying to SAL, SHI.
+CLSI	2026	DISK	5µg	SHI	GENUS_CODE	Human	Human		Table 2A-2		OFX	OFX_ND5	12	13-15		16			2024-08-07	2026-12-23	
 CLSI	2026	MIC		SHI	GENUS_CODE	Human	Human		Table 2A-2		OFX	OFX_NM	8	4		2			2024-04-15	2024-05-22	
 CLSI	2026	DISK	5µg	SHI	GENUS_CODE	Human	Human	Investigational agent	Table 2A-2		FLE	FLE_ND5							2024-04-15		Block EBC rules from unintentionally applying to SAL, SHI.
 CLSI	2026	MIC		SHI	GENUS_CODE	Human	Human	Investigational agent	Table 2A-2		FLE	FLE_NM							2024-04-15		Block EBC rules from unintentionally applying to SAL, SHI.

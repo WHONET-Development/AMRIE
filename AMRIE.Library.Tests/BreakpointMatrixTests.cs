@@ -155,8 +155,8 @@ public class BreakpointMatrixTests
             expectedUnsupportedOrganismCounts.OrderBy(pair => pair.Key)
                 .SequenceEqual(unsupportedOrganismCounts.OrderBy(pair => pair.Key)),
             $"Unsupported organism selector counts changed: {string.Join(", ", unsupportedOrganismCounts.OrderBy(pair => pair.Key).Select(pair => $"{pair.Key}={pair.Value}"))}");
-        Assert.Equal(50_048, executableCombinations.Count);
-        Assert.Equal(49_596, directlySelectedCombinations);
+        Assert.Equal(50_049, executableCombinations.Count);
+        Assert.Equal(49_597, directlySelectedCombinations);
         Assert.Equal(executableCombinations.Count, thresholdTestedCombinations);
     }
 
